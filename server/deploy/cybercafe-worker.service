@@ -1,0 +1,12 @@
+[Unit]
+Description=Cyber cafe worker
+After=postgresql.service network.target
+
+[Service]
+User=www-data
+ExecStart=/usr/bin/php /opt/cybercafe/server/bin/worker.php
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
